@@ -17,9 +17,12 @@
   </head>
   <body>
     <!-- 1. PASTE YOUR WIDGET HTML HERE -->
-    <div class="val-widget-container">
+    <div class="val-pro-wrapper">
+      <div class="val-bg-panel"></div>
+      <div class="val-accent-block"></div>
+
       <div class="widget-slide stats-view active">
-        <div class="rank-icon-wrapper">
+        <div class="pop-out-container">
           <img
             id="rank-img"
             src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/0/largeicon.png"
@@ -34,12 +37,16 @@
           <div class="bottom-row">
             <span id="win-loss">W/L CALCULATING...</span>
           </div>
-          <div class="last-match-badge" id="last-match">LAST MATCH: -- PTS</div>
+          <div class="badge-container">
+            <div class="last-match-badge" id="last-match">
+              LAST MATCH: -- PTS
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="widget-slide analysis-view">
-        <div class="analysis-icon-wrapper">
+        <div class="pop-out-container">
           <img id="analysis-icon" src="" alt="Insight" class="analysis-pulse" />
         </div>
         <div class="val-info">
@@ -47,7 +54,9 @@
           <div class="analysis-value" id="analysis-stat">
             Analyzing recent gameplay...
           </div>
-          <div class="analysis-badge">STREAM INSIGHT</div>
+          <div class="badge-container">
+            <div class="analysis-badge">STREAM INSIGHT</div>
+          </div>
         </div>
       </div>
     </div>
