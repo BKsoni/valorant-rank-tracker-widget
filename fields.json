@@ -1,0 +1,61 @@
+{
+  "riotName": {
+    "type": "text",
+    "label": "Riot ID",
+    "value": "BKRazy"
+  },
+  "riotTag": {
+    "type": "text",
+    "label": "Tagline (without #)",
+    "value": "chill"
+  },
+  "region": {
+    "type": "dropdown",
+    "label": "Region",
+    "value": "ap",
+    "options": {
+      "Asia Pacific (Includes Mumbai)": "ap",
+      "North America": "na",
+      "Europe": "eu",
+      "Korea": "kr",
+      "Brazil": "br",
+      "Latin America": "latam"
+    }
+  },
+  "apiKey": {
+    "type": "text",
+    "label": "HenrikDev API Key",
+    "value": ""
+  },
+  "sessionHours": {
+    "type": "number",
+    "label": "Session Tracker (Hours ago)",
+    "value": 12,
+    "min": 1,
+    "max": 24,
+    "step": 1
+  },
+  "refreshRate": {
+    "type": "number",
+    "label": "API Refresh Rate (Minutes)",
+    "value": 3,
+    "min": 1,
+    "max": 10
+  },
+  "mainDisplaySeconds": {
+    "type": "number",
+    "label": "Main Stats Duration (Seconds)",
+    "value": 120,
+    "min": 5,
+    "max": 600,
+    "step": 1
+  },
+  "analysisDisplaySeconds": {
+    "type": "number",
+    "label": "Analysis Overlay Duration (Seconds)",
+    "value": 12,
+    "min": 3,
+    "max": 60,
+    "step": 1
+  }
+}

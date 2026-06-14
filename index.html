@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valorant Widget Local Test</title>
+    <!-- Link to your local CSS file -->
+    <link rel="stylesheet" href="widget.css" />
+
+    <!-- Optional: Add a dark background so the widget pops locally like it would on OBS -->
+    <style>
+      body {
+        background-color: #1e1e1e;
+        padding: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 1. PASTE YOUR WIDGET HTML HERE -->
+    <div class="val-widget-container">
+      <div class="widget-slide stats-view active">
+        <div class="rank-icon-wrapper">
+          <img
+            id="rank-img"
+            src="https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/0/largeicon.png"
+            alt="Rank Icon"
+          />
+        </div>
+        <div class="val-info">
+          <div class="top-row">
+            <span id="rank-name">LOADING...</span>
+            <span id="rank-rr">-- RR</span>
+          </div>
+          <div class="bottom-row">
+            <span id="win-loss">W/L CALCULATING...</span>
+          </div>
+          <div class="last-match-badge" id="last-match">LAST MATCH: -- PTS</div>
+        </div>
+      </div>
+
+      <div class="widget-slide analysis-view">
+        <div class="analysis-icon-wrapper">
+          <img id="analysis-icon" src="" alt="Insight" class="analysis-pulse" />
+        </div>
+        <div class="val-info">
+          <div class="analysis-header" id="analysis-title">SESSION METRICS</div>
+          <div class="analysis-value" id="analysis-stat">
+            Analyzing recent gameplay...
+          </div>
+          <div class="analysis-badge">STREAM INSIGHT</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. LINK YOUR LOCAL JS FILE -->
+    <script src="widget.js"></script>
+
+    <!-- 3. STREAMELEMENTS MOCK ENVIRONMENT -->
+    <script>
+      // This simulates the data StreamElements passes from your custom fields
+      const mockData = {
+        detail: {
+          fieldData: {
+            riotName: "BKool",
+            riotTag: "chill",
+            region: "ap",
+            apiKey: "PASTE_YOUR_API_KEY_HERE", // REQUIRED FOR LOCAL TESTING
+            sessionHours: 12,
+            refreshRate: 3,
+            mainDisplaySeconds: 15, // Keep low for fast local animation testing
+            analysisDisplaySeconds: 8,
+          },
+        },
+      };
+
+      // Wait a tiny bit, then fire the fake event to trigger widget.js
+      setTimeout(() => {
+        const seEvent = new CustomEvent("onWidgetLoad", mockData);
+        window.dispatchEvent(seEvent);
+        console.log("Mock StreamElements Event Dispatched!");
+      }, 500);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap");
+
+:root {
+  --primary-accent: #ff4655; /* Valorant Red */
+  --bg-color: rgba(15, 25, 35, 0.9);
+  --text-main: #ece8e1;
+  --insight-accent: #00f3a0; /* Neon Mint Green for analytics */
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Locked explicit widget viewport */
+.val-widget-container {
+  position: relative;
+  background: var(--bg-color);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  width: 310px;
+  height: 85px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* Subtle accent edge brand strip */
+.val-widget-container::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: var(--primary-accent);
+  z-index: 10;
+}
+
+/* Slide viewport configurations */
+.widget-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  box-sizing: border-box;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  opacity: 0;
+}
+
+/* Stack frames for animations */
+.stats-view {
+  transform: translateY(100%);
+}
+
+.analysis-view {
+  transform: translateY(100%);
+}
+
+.widget-slide.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Primary Stat Layout View elements */
+.rank-icon-wrapper img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  margin-right: 12px;
+}
+
+.val-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.top-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+#rank-name {
+  color: var(--text-main);
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+#rank-rr {
+  color: var(--primary-accent);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.bottom-row {
+  color: rgba(236, 232, 225, 0.6);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.last-match-badge {
+  background: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  width: max-content;
+}
+
+.last-match-badge.loss {
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+}
+
+.last-match-badge.draw {
+  background: rgba(149, 165, 166, 0.15);
+  color: #95a5a6;
+}
+
+/* Dynamic Analysis View elements */
+.analysis-icon-wrapper {
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+}
+
+.analysis-icon-wrapper img {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 5px rgba(0, 243, 160, 0.3));
+}
+
+.analysis-header {
+  color: rgba(236, 232, 225, 0.5);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.analysis-value {
+  color: var(--insight-accent);
+  font-size: 15px;
+  font-weight: 800;
+  margin: 2px 0 4px 0;
+  text-transform: uppercase;
+}
+
+.analysis-badge {
+  background: rgba(0, 243, 160, 0.1);
+  color: var(--insight-accent);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  width: max-content;
+}
+
+/* Animations */
+@keyframes miniPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.analysis-pulse {
+  animation: miniPulse 2s infinite ease-in-out;
+}
